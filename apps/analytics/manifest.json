@@ -1,0 +1,10 @@
+{
+  "name": "analytics",
+  "label": "Analytics",
+  "icon": "📈",
+  "description": "Revenue, visits and conversion, with live order updates.",
+  "base_path": "/apps/analytics/",
+  "version": "1.0.0",
+  "min_role": "Manager",
+  "order": 20
+}

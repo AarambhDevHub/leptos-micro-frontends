@@ -1,0 +1,10 @@
+[build]
+target = "index.html"
+dist = "dist"
+# Every asset URL is generated under this prefix, exactly where the gateway forwards it.
+public_url = "/apps/orders/"
+
+[serve]
+address = "127.0.0.1"
+port = 4101
+open = false

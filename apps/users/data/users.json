@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Asha Admin",
+    "email": "admin@aarambh.dev",
+    "role": "Admin",
+    "active": true
+  },
+  {
+    "id": 2,
+    "name": "Mihir Manager",
+    "email": "manager@aarambh.dev",
+    "role": "Manager",
+    "active": true
+  },
+  {
+    "id": 3,
+    "name": "Veda Viewer",
+    "email": "viewer@aarambh.dev",
+    "role": "Viewer",
+    "active": true
+  },
+  {
+    "id": 4,
+    "name": "Kiran Rao",
+    "email": "kiran@aarambh.dev",
+    "role": "Manager",
+    "active": true
+  },
+  {
+    "id": 5,
+    "name": "Leena Shah",
+    "email": "leena@aarambh.dev",
+    "role": "Viewer",
+    "active": true
+  },
+  {
+    "id": 6,
+    "name": "Omkar Jain",
+    "email": "omkar@aarambh.dev",
+    "role": "Viewer",
+    "active": false
+  },
+  {
+    "id": 7,
+    "name": "Pooja Nair",
+    "email": "pooja@aarambh.dev",
+    "role": "Manager",
+    "active": true
+  },
+  {
+    "id": 8,
+    "name": "Sameer Das",
+    "email": "sameer@aarambh.dev",
+    "role": "Viewer",
+    "active": true
+  }
+]

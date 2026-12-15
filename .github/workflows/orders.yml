@@ -1,0 +1,42 @@
+name: orders
+
+# Runs ONLY when this app, a shared crate or the build recipe changes.
+# A change under another app's folder never triggers this workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/orders/**"
+      - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "deploy/**"
+      - ".github/workflows/orders.yml"
+      - ".github/workflows/_build-app.yml"
+  pull_request:
+    paths:
+      - "apps/orders/**"
+      - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "deploy/**"
+      - ".github/workflows/orders.yml"
+      - ".github/workflows/_build-app.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: orders-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_build-app.yml
+    with:
+      service: orders
+      package: orders
+      app_dir: apps/orders
+      base_path: /apps/orders/
+    secrets: inherit
+    permissions:
+      contents: read
+      packages: write

@@ -1,0 +1,12 @@
+[package]
+name = "ui-kit"
+description = "Shared Leptos components and theme tokens used by every micro-frontend."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+leptos = { workspace = true }
+web-sys = { workspace = true, features = ["Window", "Document", "Element", "Storage", "MediaQueryList"] }

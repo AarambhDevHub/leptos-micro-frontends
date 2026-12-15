@@ -1,0 +1,15 @@
+[package]
+name = "analytics"
+description = "Analytics micro-frontend: derived state, SVG charts, live cross-app events."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+ui-kit = { workspace = true }
+session = { workspace = true }
+leptos = { workspace = true, features = ["csr"] }
+console_error_panic_hook = { workspace = true }
+serde = { workspace = true }

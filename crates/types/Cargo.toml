@@ -1,0 +1,11 @@
+[package]
+name = "console-types"
+description = "Plain serde types shared by the gateway and every frontend. No framework dependencies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+serde = { workspace = true }

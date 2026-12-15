@@ -1,0 +1,42 @@
+name: shell
+
+# Runs ONLY when this app, a shared crate or the build recipe changes.
+# A change under another app's folder never triggers this workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "shell/**"
+      - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "deploy/**"
+      - ".github/workflows/shell.yml"
+      - ".github/workflows/_build-app.yml"
+  pull_request:
+    paths:
+      - "shell/**"
+      - "crates/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "deploy/**"
+      - ".github/workflows/shell.yml"
+      - ".github/workflows/_build-app.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: shell-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_build-app.yml
+    with:
+      service: shell
+      package: shell
+      app_dir: shell
+      base_path: /
+    secrets: inherit
+    permissions:
+      contents: read
+      packages: write

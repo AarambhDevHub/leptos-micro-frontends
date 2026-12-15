@@ -1,0 +1,10 @@
+{
+  "name": "users",
+  "label": "Users",
+  "icon": "👥",
+  "description": "Manage who can do what. Administrators only.",
+  "base_path": "/apps/users/",
+  "version": "1.0.0",
+  "min_role": "Admin",
+  "order": 30
+}

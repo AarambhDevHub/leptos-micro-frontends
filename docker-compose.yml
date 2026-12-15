@@ -1,0 +1,64 @@
+# Production-like run of the whole console:   docker compose up --build
+# Only the gateway is published. Every other container is reachable only through it.
+#
+# Roll ONE app back without touching the rest:
+#   ORDERS_TAG=<older-sha> docker compose up -d orders
+
+name: aarambh-console
+
+x-app: &app
+  restart: unless-stopped
+  networks: [console]
+
+services:
+  gateway:
+    <<: *app
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    image: ghcr.io/aarambhdevhub/console-gateway:${GATEWAY_TAG:-latest}
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ characters), e.g. in .env}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-aarambh123}
+      TOKEN_TTL_SECS: ${TOKEN_TTL_SECS:-3600}
+      SHELL_UPSTREAM: http://shell:80
+      APPS: orders=http://orders:80,analytics=http://analytics:80,users=http://users:80
+      RUST_LOG: ${RUST_LOG:-gateway=info,tower_http=info}
+
+  shell:
+    <<: *app
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.app
+      args: { APP_DIR: shell, BASE_PATH: / }
+    image: ghcr.io/aarambhdevhub/console-shell:${SHELL_TAG:-latest}
+
+  orders:
+    <<: *app
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.app
+      args: { APP_DIR: apps/orders, BASE_PATH: /apps/orders/ }
+    image: ghcr.io/aarambhdevhub/console-orders:${ORDERS_TAG:-latest}
+
+  analytics:
+    <<: *app
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.app
+      args: { APP_DIR: apps/analytics, BASE_PATH: /apps/analytics/ }
+    image: ghcr.io/aarambhdevhub/console-analytics:${ANALYTICS_TAG:-latest}
+
+  users:
+    <<: *app
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.app
+      args: { APP_DIR: apps/users, BASE_PATH: /apps/users/ }
+    image: ghcr.io/aarambhdevhub/console-users:${USERS_TAG:-latest}
+
+networks:
+  console: {}

@@ -1,0 +1,64 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/types",
+    "crates/ui-kit",
+    "crates/session",
+    "gateway",
+    "shell",
+    "apps/orders",
+    "apps/analytics",
+    "apps/users",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.89"
+repository = "https://github.com/AarambhDevHub/leptos-micro-frontends"
+
+[workspace.dependencies]
+# Internal crates (shared at compile time).
+console-types = { path = "crates/types" }
+ui-kit = { path = "crates/ui-kit" }
+session = { path = "crates/session" }
+
+# Frontend (Leptos 0.8 stable line; 0.9 is still a release candidate).
+leptos = "0.8.23"
+leptos_router = "0.8.17"
+console_error_panic_hook = "0.1"
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+web-sys = "0.3"
+gloo-net = { version = "0.8", default-features = false, features = ["http", "json"] }
+
+# Shared.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# Gateway.
+axum = "0.8"
+axum-extra = { version = "0.12", features = ["cookie"] }
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.7", features = ["trace", "compression-gzip", "timeout", "request-id", "set-header"] }
+hyper = "1"
+hyper-util = { version = "0.1", features = ["client-legacy", "http1", "tokio"] }
+http-body-util = "0.1"
+futures-util = "0.3"
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
+argon2 = "0.6"
+time = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+opt-level = "z"   # small WASM bundles matter more than raw speed for the frontends
+lto = true
+codegen-units = 1
+
+# The gateway is a server: optimise it for speed instead.
+[profile.release.package.gateway]
+opt-level = 3

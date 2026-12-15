@@ -1,0 +1,16 @@
+[package]
+name = "users"
+description = "Users micro-frontend: role-gated administration screen."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+console-types = { workspace = true }
+ui-kit = { workspace = true }
+session = { workspace = true }
+leptos = { workspace = true, features = ["csr"] }
+console_error_panic_hook = { workspace = true }
+serde = { workspace = true }

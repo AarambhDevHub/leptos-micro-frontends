@@ -1,0 +1,10 @@
+{
+  "name": "orders",
+  "label": "Orders",
+  "icon": "📦",
+  "description": "Search, filter and create customer orders.",
+  "base_path": "/apps/orders/",
+  "version": "1.0.0",
+  "min_role": "Viewer",
+  "order": 10
+}

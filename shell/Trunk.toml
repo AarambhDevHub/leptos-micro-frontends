@@ -1,0 +1,10 @@
+[build]
+target = "index.html"
+dist = "dist"
+# The shell lives at the root of the gateway's origin.
+public_url = "/"
+
+[serve]
+address = "127.0.0.1"
+port = 4100
+open = false
