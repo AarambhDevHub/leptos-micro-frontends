@@ -7,7 +7,12 @@ A small admin platform made of **independently built and deployed Leptos apps** 
 - Each app has its own state, its own `trunk build`, its own Docker image and its own CI pipeline
 - Deploying or rolling back one app never rebuilds, restarts or logs out anything else
 
-Built by **Aarambh Dev Hub** as a bonus video for the Leptos course.
+Built by **[Aarambh Dev Hub](https://github.com/AarambhDevHub)** as a bonus video for the **[Leptos course](https://youtu.be/HWajI4oyHd0)**.
+
+[![Rust](https://img.shields.io/badge/Rust-1.89%2B-orange?logo=rust)](https://www.rust-lang.org/)
+[![Leptos](https://img.shields.io/badge/Leptos-0.8.23-blue)](https://leptos.dev/)
+[![Axum](https://img.shields.io/badge/Axum-0.8.9-blueviolet)](https://github.com/tokio-rs/axum)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 ```
                        Browser  ->  http://localhost:8080
@@ -123,10 +128,6 @@ Be explicit about what was and was not exercised when this was generated:
 - **Verified:** gateway (unit and integration tests, plus a run of the real binary against stub servers), all pure logic in every crate, `cargo check`/`clippy -D warnings`/`fmt` for the entire workspace on the native target, compose file validation.
 - **Not run:** `trunk build` / `wasm32` compilation and the apps in a real browser (the environment this was written in could not install the `wasm32-unknown-unknown` target), and the Docker image builds. Run `cargo check --target wasm32-unknown-unknown ...` and `./scripts/dev.sh` first and fix anything the browser build surfaces. Likely spots: Trunk's behaviour with `public_url` in `trunk serve`, and the Leptos router `base` prop.
 
-## License
-
-MIT. See `LICENSE`.
-
 ## Troubleshooting
 
 | Symptom | Cause and fix |
@@ -135,3 +136,15 @@ MIT. See `LICENSE`.
 | The shell's "Page not found" at `/apps/<name>/` | A link missing `rel="external"` was handled by the shell's router. |
 | Clicking an order opens `/1036` | An in-app link was built without the router base; use `path()` in `apps/orders/src/app.rs`. |
 | Gateway log `manifest fetch failed ... expected value at line 1` | That app's dev server returned its build-error page instead of `manifest.json`: the app failed to build. Fix the build error first. |
+
+## Connect & Support
+
+- **GitHub:** https://github.com/AarambhDevHub
+- **Discord:** https://discord.gg/HDth6PfCnp
+- **LinkedIn:** https://www.linkedin.com/in/darshan-vichhi-rust-developer/
+- **Support:** https://buymeacoffee.com/aarambhdevhub
+- **Donate with Razorpay:** https://razorpay.me/@aarambhdevhub
+
+## License
+
+MIT. See [LICENSE](LICENSE).
