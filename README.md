@@ -7,12 +7,17 @@ A small admin platform made of **independently built and deployed Leptos apps** 
 - Each app has its own state, its own `trunk build`, its own Docker image and its own CI pipeline
 - Deploying or rolling back one app never rebuilds, restarts or logs out anything else
 
-Built by **[Aarambh Dev Hub](https://github.com/AarambhDevHub)** as a bonus video for the **[Leptos course](https://youtu.be/HWajI4oyHd0)**.
+Built by **[Aarambh Dev Hub](https://github.com/AarambhDevHub)** as part of the **[Leptos Micro-Frontend course](https://youtu.be/HWajI4oyHd0)**.
 
 [![Rust](https://img.shields.io/badge/Rust-1.89%2B-orange?logo=rust)](https://www.rust-lang.org/)
 [![Leptos](https://img.shields.io/badge/Leptos-0.8.23-blue)](https://leptos.dev/)
 [![Axum](https://img.shields.io/badge/Axum-0.8.9-blueviolet)](https://github.com/tokio-rs/axum)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+## Courses
+
+- **[Leptos Micro-Frontend Course](https://youtu.be/HWajI4oyHd0)** — the course that accompanies this project.
+- **[Leptos Full Course (10 parts)](https://www.youtube.com/playlist?list=PLG9opdFRxgWU)** — the complete Leptos playlist.
 
 ```
                        Browser  ->  http://localhost:8080
